@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-packages:
-    name: Linux Packages (.tar.gz, .deb, .rpm)
+    name: Linux Tarball (.tar.gz)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,20 +24,10 @@ jobs:
         run: cargo build --release --locked
       - name: Build Tarball (install.sh + uninstall.sh)
         run: bash Release/linux/build-tarball.sh < /dev/null
-      - name: Install Packaging Tools
-        run: |
-          cargo install cargo-deb
-          cargo install cargo-generate-rpm
-      - name: Build DEB
-        run: cargo deb
-      - name: Build RPM
-        run: cargo generate-rpm
-      - name: Upload Packages
+      - name: Upload Tarball
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           files: |
             Release/artifacts/*.tar.gz
-            target/debian/*.deb
-            target/generate-rpm/*.rpm
           token: ${{ secrets.GITHUB_TOKEN }}
