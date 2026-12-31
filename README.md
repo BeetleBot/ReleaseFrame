@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icons/ReleaseFrame_Logo.png" alt="ReleaseFrame Logo" width="128" />
+</p>
+
 # ReleaseFrame — 4K screenshots for software releases
 
 Create crisp **4K screenshots of your Linux desktop application using a 1080p monitor**. ReleaseFrame gives your app a virtual 3840 × 2160 display and shows you an interactive preview that fits on your screen. Arrange your product, capture the result, and save a full-resolution PNG for your website, release announcement, documentation, or app listing.
