@@ -1,8 +1,22 @@
-# Virtual Snap
+# ReleaseFrame — 4K screenshots for software releases
 
-Capture a Linux desktop app at 4K on a smaller monitor. Virtual Snap launches the app on a private virtual display, lets you interact with it in a live preview, and saves the entire display as a lossless PNG. Your host desktop and the preview controls stay outside the image.
+Create crisp **4K screenshots of your Linux desktop application using a 1080p monitor**. ReleaseFrame gives your app a virtual 3840 × 2160 display and shows you an interactive preview that fits on your screen. Arrange your product, capture the result, and save a full-resolution PNG for your website, release announcement, documentation, or app listing.
 
-![Virtual Snap showing Handy Demo on a 3840 × 2160 virtual display, fitted to a 27% preview](docs/virtual-snap.png)
+A 4K monitor is not required. ReleaseFrame runs the application on a virtual desktop, so you can open dialogs, prepare sample content, and capture the interface as it appears in the app.
+
+
+![ReleaseFrame previewing a 4K desktop application](docs/releaseframe.png)
+
+## Prepare screenshots for your next release
+
+- **Capture in 4K from a 1080p monitor.** The preview fits your screen while the saved image keeps its full 3840 × 2160 resolution.
+- **Stage the real desktop app.** Use the mouse and keyboard to arrange windows, open files, and show dialogs before capturing.
+- **Make the interface readable.** Set the app's UI scale before launch, then adjust preview zoom independently while framing a shot.
+- **Keep release setups ready.** Save separate profiles for different themes, products, or screenshot collections.
+- **Work with Linux desktop apps.** Choose an X11 or Wayland session and launch an executable or a development command.
+- **Export lossless PNGs.** Capture the complete virtual display without the ReleaseFrame controls or host desktop.
+
+The preview can also use custom resolutions up to 7680 × 4320. Your application's scaling support and the available system resources affect the result.
 
 ## Install and run
 
@@ -28,22 +42,22 @@ Install a current stable Rust toolchain if `cargo --version` or `rustc --version
 **Clone and launch**
 
 ```sh
-git clone https://github.com/BeetleBot/VirtualSnap.git
-cd VirtualSnap
+git clone https://github.com/BeetleBot/ReleaseFrame.git
+cd ReleaseFrame
 cargo run --locked
 ```
 
-Cargo downloads the Rust dependencies and builds the app on the first run. For later launches, run `cargo run --locked` from the same folder. The included `./"Virtual Snap"` launcher also starts the debug binary, but only builds it when missing. Use Cargo after pulling updates.
+Cargo downloads the Rust dependencies and builds the app on the first run. For later launches, run `cargo run --locked` from the same folder. The included `./"ReleaseFrame"` launcher also starts the debug binary, but only builds it when missing. Use Cargo after pulling updates.
 
-## Take your first screenshot
+## Take a 4K product screenshot on a 1080p monitor
 
 1. Enter a **Profile** name, or keep **Default**.
 2. Next to **Executable**, click **Browse** and choose the Linux application you want to capture. Leave **Command** empty.
 3. Choose **X11** or **Wayland** for the guest app. For a first 4K capture, try **3840 × 2160** and **200% UI scale**.
-4. Choose **Save PNGs to** or keep `~/Pictures/Virtual Snap/`.
+4. Choose **Save PNGs to** or keep `~/Pictures/ReleaseFrame/`.
 5. Click **Launch**, then click inside the preview. Use your mouse and keyboard to arrange the app, open a document, or show a dialog.
 6. Click **Capture PNG**. Wait for the status line to show the saved path. Each filename includes the resolution and a timestamp. You can take more shots without restarting the session.
-7. Save your work in the app before clicking **Stop**. Stopping the session or closing Virtual Snap terminates the guest processes.
+7. Save your work in the app before clicking **Stop**. Stopping the session or closing ReleaseFrame terminates the guest processes.
 
 ### Launch a development project
 
@@ -76,8 +90,8 @@ A successful launch saves the app path, command, working directory, display sett
 ## Compatibility and troubleshooting
 
 - **X11** uses Openbox on an authenticated Xvfb display with TCP disabled. **Wayland** runs native clients in a nested Weston compositor using software rendering. Its kiosk shell can maximize windows. Both modes require Xvfb, regardless of your host desktop.
-- **App exits or the preview stays empty.** Check `~/.local/share/virtual-snap/profiles/<name>/session.log`. If set, `$XDG_DATA_HOME` replaces `~/.local/share`. The log is replaced on each launch. Check the executable path, permissions, and working directory. Some single-instance apps redirect to an existing window.
-- **Input differs from your desktop.** Click the preview to focus it. Virtual Snap forwards physical key codes, so the guest keyboard layout matters. Host shortcuts, clipboard contents, and desktop portals may behave differently.
+- **App exits or the preview stays empty.** Check `~/.local/share/releaseframe/profiles/<name>/session.log`. If set, `$XDG_DATA_HOME` replaces `~/.local/share`. The log is replaced on each launch. Check the executable path, permissions, and working directory. Some single-instance apps redirect to an existing window.
+- **Input differs from your desktop.** Click the preview to focus it. ReleaseFrame forwards physical key codes, so the guest keyboard layout matters. Host shortcuts, clipboard contents, and desktop portals may behave differently.
 - **Slow preview.** Try a smaller display while composing. Higher resolutions require more memory. Where available, MIT-SHM reuses a shared pixel buffer and XDamage skips unchanged frames. The preview checks for updates every 16 ms. PNG encoding runs in the background only when you capture.
 - **Missing display tools.** The binary looks for utilities under `runtime/usr` beside the executable, then on `PATH`. A fresh checkout includes no bundled display utilities. Sandboxed packages and GPU-dependent apps may need additional configuration.
 
@@ -93,3 +107,7 @@ With Xvfb and Openbox installed, run the optional 4K transfer and idle-refresh t
 ```sh
 cargo test --locked preview_transfer -- --ignored --nocapture
 ```
+
+## A note from the creator
+
+I made ReleaseFrame for my own needs, so there may be issues I haven't encountered. If you find a problem, please [open an issue](https://github.com/BeetleBot/ReleaseFrame/issues) and I'll work on fixing it. If you'd like to contribute a fix for your own use case, pull requests are welcome. Thanks!

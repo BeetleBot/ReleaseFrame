@@ -685,6 +685,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
+name = "releaseframe"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "gtk",
+ "libc",
+ "memmap2",
+ "png",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "x11rb",
+]
+
+[[package]]
 name = "rustc_version"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -923,21 +938,6 @@ name = "version_check"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
-
-[[package]]
-name = "virtual-snap"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "gtk",
- "libc",
- "memmap2",
- "png",
- "serde",
- "serde_json",
- "tempfile",
- "x11rb",
-]
 
 [[package]]
 name = "wasip2"

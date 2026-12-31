@@ -187,12 +187,18 @@ fn preview(area: &gtk::DrawingArea, live: Live, zoom: Rc<Cell<f64>>) {
 fn main() -> Result<()> {
     gtk::init()?;
     let home = PathBuf::from(std::env::var_os("HOME").unwrap());
-    let profiles = glib::user_data_dir().join("virtual-snap/profiles");
+    let data_dir = glib::user_data_dir();
+    let old_profiles = data_dir.join("virtual-snap");
+    let new_profiles = data_dir.join("releaseframe");
+    if !new_profiles.exists() && old_profiles.exists() {
+        fs::rename(&old_profiles, &new_profiles)?;
+    }
+    let profiles = new_profiles.join("profiles");
     fs::create_dir_all(&profiles)?;
     use std::os::unix::fs::PermissionsExt;
     fs::set_permissions(&profiles, fs::Permissions::from_mode(0o700))?;
     let win = gtk::Window::new(gtk::WindowType::Toplevel);
-    win.set_title("Virtual Snap");
+    win.set_title("ReleaseFrame");
     win.set_default_size(1080, 330);
     let body = gtk::Box::new(Vertical, 12);
     body.set_border_width(16);
@@ -200,7 +206,7 @@ fn main() -> Result<()> {
     let bar = gtk::Box::new(Horizontal, 10);
     body.pack_start(&bar, false, false, 0);
     let title = gtk::Label::new(None);
-    title.set_markup("<span size='x-large' weight='bold'>Virtual Snap</span>");
+    title.set_markup("<span size='x-large' weight='bold'>ReleaseFrame</span>");
     bar.pack_start(&title, false, false, 8);
     let launch = gtk::Button::with_label("Launch");
     let stop = gtk::Button::with_label("Stop");
@@ -264,7 +270,7 @@ fn main() -> Result<()> {
         width: 3840,
         height: 2160,
         scale: 2.,
-        output: home.join("Pictures/Virtual Snap").to_string_lossy().into(),
+        output: home.join("Pictures/ReleaseFrame").to_string_lossy().into(),
         ..Default::default()
     });
     let area = gtk::DrawingArea::new();

@@ -415,7 +415,7 @@ impl Session {
 fn save(dir: &Path, w: u16, h: u16, data: Vec<u8>) -> Result<PathBuf> {
     fs::create_dir_all(dir)?;
     let dest = dir.join(format!(
-        "Virtual-Snap-{}x{}-{}.png",
+        "ReleaseFrame-{}x{}-{}.png",
         w,
         h,
         SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis()

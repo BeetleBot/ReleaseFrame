@@ -1,7 +1,0 @@
-#!/bin/sh
-set -eu
-cd "$(dirname "$0")"
-if [ ! -x ./target/debug/virtual-snap ]; then
-    cargo build --locked
-fi
-exec ./target/debug/virtual-snap
