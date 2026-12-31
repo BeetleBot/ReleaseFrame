@@ -2,6 +2,8 @@
 name = "releaseframe"
 version = "0.1.0"
 edition = "2021"
+description = "Capture 4K screenshots of Linux desktop applications using a virtual display"
+repository = "https://github.com/BeetleBot/ReleaseFrame"
 
 [dependencies]
 gtk = "0.18"
@@ -25,3 +27,24 @@ opt-level = 2
 
 [profile.dev.package.fdeflate]
 opt-level = 2
+
+[package.metadata.deb]
+maintainer = "BeetleBot"
+section = "graphics"
+priority = "optional"
+depends = "$auto, xvfb, xauth, dbus, openbox, weston"
+assets = [
+    ["target/release/releaseframe", "/usr/bin/releaseframe", "755"],
+    ["README.md", "/usr/share/doc/releaseframe/README.md", "644"],
+    ["assets/linux/releaseframe.desktop", "/usr/share/applications/releaseframe.desktop", "644"],
+    ["assets/icons/ReleaseFrame_Logo.png", "/usr/share/icons/hicolor/256x256/apps/releaseframe.png", "644"],
+]
+
+[package.metadata.generate-rpm]
+summary = "Capture 4K screenshots of Linux desktop applications on any monitor"
+description = "ReleaseFrame gives your Linux desktop application a virtual 4K display and shows an interactive preview that fits on your screen."
+assets = [
+    { source = "target/release/releaseframe", dest = "/usr/bin/releaseframe", mode = "755" },
+    { source = "assets/linux/releaseframe.desktop", dest = "/usr/share/applications/releaseframe.desktop", mode = "644" },
+    { source = "assets/icons/ReleaseFrame_Logo.png", dest = "/usr/share/icons/hicolor/256x256/apps/releaseframe.png", mode = "644" },
+]

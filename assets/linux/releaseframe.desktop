@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ReleaseFrame
+GenericName=4K Screenshot Tool
+Comment=Capture 4K screenshots of Linux desktop applications on any monitor
+Exec=releaseframe
+Icon=releaseframe
+Categories=Graphics;Utility;
+Keywords=screenshot;4k;xvfb;wayland;x11;
+StartupNotify=true
+Terminal=false
